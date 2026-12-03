@@ -116,7 +116,7 @@ AI consent is required before sending career-relevant resume information or sele
 ![Student Dashboard](pathway_app/screenshots/Internship Matching.png)
 
 ### Internship Matching
-![Internship Matching](screenshots/Internship%20Matching.png)
+(screenshots/Internship%20Matching.png)
 
 ## Installation and Setup
 
