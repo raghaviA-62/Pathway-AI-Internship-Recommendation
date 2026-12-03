@@ -110,13 +110,13 @@ AI consent is required before sending career-relevant resume information or sele
 ## Application Screenshots
 
 ### Home Page
-![Home Page](pathway_app/screenshots/Home page.png)
+(pathway_app/screenshots/Home page.png)
 
 ### Student Dashboard
-![Student Dashboard](pathway_app/screenshots/Internship Matching.png)
+(pathway_app/screenshots/Internship Matching.png)
 
 ### Internship Matching
-(screenshots/Internship%20Matching.png)
+(pathway_app/screenshots/Student Dashboard.png)
 
 ## Installation and Setup
 
