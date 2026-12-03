@@ -110,7 +110,7 @@ AI consent is required before sending career-relevant resume information or sele
 ## Application Screenshots
 
 ### Home Page
-![Home Page](screenshots/Home%20page.png)
+![Home Page](pathway_app/screenshots/Home page.png)
 
 ### Student Dashboard
 ![Student Dashboard](pathway_app/screenshots/Internship Matching.png)
