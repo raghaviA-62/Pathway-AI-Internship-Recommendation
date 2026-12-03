@@ -80,3 +80,4 @@ Author
 Developed as an AI-powered internship discovery and job-matching project.
 
 Pathway – Making Internship Discovery Smarter.
+
