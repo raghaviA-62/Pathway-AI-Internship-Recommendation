@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Find internships | Pathway</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f6f8f5;
+            color: #1b2a22;
+            font: 16px 'DM Sans', sans-serif
+        }
+
+        .side {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 225px;
+            background: #fff;
+            border-right: 1px solid #e7ece7;
+            padding: 26px 16px
+        }
+
+        .brand {
+            font: 800 25px Manrope;
+            color: #1e684c;
+            margin: 0 8px 35px
+        }
+
+        .nav {
+            display: block;
+            color: #718078;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 5px 0
+        }
+
+        .nav.active {
+            background: #e9f3ed;
+            color: #1e684c;
+            font-weight: bold
+        }
+
+        .main {
+            margin-left: 225px;
+            padding: 30px 42px;
+            max-width: 1450px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #849189;
+            font-size: 14px;
+            margin-bottom: 35px
+        }
+
+        .top a {
+            color: #1e684c;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        .eyebrow {
+            color: #1e684c;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        h1 {
+            font: 700 34px Manrope;
+            letter-spacing: -1px;
+            margin: 0 0 8px
+        }
+
+        .sub {
+            color: #77847c;
+            margin: 0 0 23px
+        }
+
+        .banner {
+            background: #1e684c;
+            color: white;
+            border-radius: 15px;
+            padding: 19px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px
+        }
+
+        .banner b {
+            font: 700 16px Manrope
+        }
+
+        .banner span {
+            color: #d5e4da;
+            font-size: 13px;
+            display: block;
+            margin-top: 5px
+        }
+
+        .banner strong {
+            font: 700 24px Manrope
+        }
+
+        .searchrow {
+            display: flex;
+            gap: 9px;
+            margin-bottom: 16px
+        }
+
+        .search {
+            flex: 1;
+            border: 1px solid #e4e9e3;
+            border-radius: 10px;
+            background: #fff;
+            padding: 13px;
+            color: #46564c;
+            font: 14px 'DM Sans'
+        }
+
+        .filter {
+            border: 1px solid #e4e9e3;
+            border-radius: 10px;
+            background: #fff;
+            padding: 0 14px;
+            color: #55645b;
+            font-weight: 600;
+            font-size: 13px
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 21px
+        }
+
+        .chip {
+            border: 1px solid #e3e9e3;
+            background: #fff;
+            border-radius: 20px;
+            padding: 8px 12px;
+            color: #718078;
+            font-size: 12px
+        }
+
+        .chip.sel {
+            background: #e9f3ed;
+            border-color: #d9e9dd;
+            color: #1e684c;
+            font-weight: bold
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 265px;
+            gap: 17px
+        }
+
+        .resultshead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 2px 10px
+        }
+
+        .resultshead b {
+            font: 700 15px Manrope
+        }
+
+        .resultshead span {
+            color: #87938b;
+            font-size: 12px
+        }
+
+        .job {
+            background: #fff;
+            border: 1px solid #e6ebe5;
+            border-radius: 14px;
+            padding: 17px 18px;
+            margin-bottom: 11px
+        }
+
+        .jobtop {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #eef4ee;
+            color: #4e7057;
+            display: grid;
+            place-items: center;
+            font: 700 16px Manrope;
+            flex: none
+        }
+
+        .title {
+            flex: 1
+        }
+
+        .title h3 {
+            font: 700 16px Manrope;
+            margin: 1px 0 5px
+        }
+
+        .title p {
+            font-size: 12px;
+            color: #818d85;
+            margin: 0
+        }
+
+        .score {
+            min-width: 55px;
+            text-align: center;
+            border-radius: 10px;
+            background: #e9f3ed;
+            color: #1e684c;
+            padding: 7px 8px;
+            font: 700 14px Manrope
+        }
+
+        .score small {
+            display: block;
+            font: 500 9px 'DM Sans';
+            margin-top: 2px
+        }
+
+        .description {
+            color: #6f7c74;
+            font-size: 13px;
+            line-height: 1.55;
+            margin: 14px 0
+        }
+
+        .tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .tag {
+            font-size: 10px;
+            color: #66756b;
+            background: #f3f5f2;
+            padding: 6px 8px;
+            border-radius: 7px
+        }
+
+        .foot {
+            border-top: 1px solid #edf0ed;
+            margin-top: 14px;
+            padding-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .reason {
+            font-size: 10px;
+            color: #748178
+        }
+
+        .reason b {
+            color: #1e684c
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px
+        }
+
+        .save,
+        .apply {
+            border: 1px solid #e2e9e2;
+            background: #fff;
+            color: #587064;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-weight: 700;
+            font-size: 10px;
+            cursor: pointer
+        }
+
+        .apply {
+            background: #1e684c;
+            border-color: #1e684c;
+            color: #fff
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #e6ebe5;
+            border-radius: 14px;
+            padding: 18px;
+            height: max-content
+        }
+
+        .panel h3 {
+            font: 700 15px Manrope;
+            margin: 0 0 8px
+        }
+
+        .panel p {
+            font-size: 12px;
+            color: #7c8981;
+            line-height: 1.6
+        }
+
+        .skill {
+            margin: 14px 0
+        }
+
+        .skrow {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 6px
+        }
+
+        .skrow span {
+            color: #7e8a82
+        }
+
+        .bar {
+            height: 6px;
+            background: #edf1ed;
+            border-radius: 7px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: #68a17d;
+            border-radius: 7px
+        }
+
+        .gap {
+            background: #fff7ef;
+            color: #815e3e;
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 15px
+        }
+
+        .next {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid #e2e9e2;
+            color: #1e684c;
+            border-radius: 9px;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 13px
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #1b3327;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: .2s
+        }
+
+        @media(max-width:850px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .panel {
+                display: none
+            }
+
+            .main {
+                padding: 25px
+            }
+
+            .side {
+                width: 190px
+            }
+
+            .main {
+                margin-left: 190px
+            }
+        }
+
+        @media(max-width:600px) {
+            .side {
+                width: 62px;
+                padding: 20px 6px
+            }
+
+            .brand {
+                font-size: 0;
+                margin: 0 0 25px
+            }
+
+            .brand:after {
+                content: '↗';
+                font-size: 25px
+            }
+
+            .nav {
+                font-size: 0;
+                text-align: center
+            }
+
+            .main {
+                margin-left: 62px;
+                padding: 18px 12px
+            }
+
+            .top {
+                margin-bottom: 25px
+            }
+
+            .banner {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column
+            }
+
+            .filter {
+                padding: 0 9px
+            }
+
+            .job {
+                padding: 14px
+            }
+
+            .foot {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column
+            }
+
+            .actions {
+                width: 100%
+            }
+
+            .actions button {
+                flex: 1
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="side"><a class="brand" href="/">↗ pathway</a><a class="nav" href="/dashboard">▦ &nbsp; Overview</a><a
+            class="nav active" href="/opportunities">⌕ &nbsp; Find internships</a><a class="nav" href="/dashboard">▣
+            &nbsp; My resume</a><a class="nav" href="/dashboard">◎ &nbsp; Skill roadmap</a><a class="nav"
+            href="/dashboard">✳ &nbsp; Interview prep</a><a class="nav" href="/dashboard">▤ &nbsp; Applications</a><a
+            class="nav" href="/dashboard">✦ &nbsp; Career assistant</a></aside>
+    <main class="main">
+        <div class="top"><span>Workspace / Opportunities</span><a href="/dashboard">← Back to overview</a></div>
+        <div class="eyebrow">Opportunities picked for you</div>
+        <h1>Find your kind of opportunity.</h1>
+        <p class="sub">Explore roles that fit your skills, interests, and next step.</p>
+        <div class="banner">
+            <div><b>12 internships match your profile</b><span>We compared your experience with role requirements and
+                    highlighted your strongest fits.</span></div><strong>Top fit&nbsp; 96%</strong>
+        </div>
+        <div class="searchrow"><input id="search" class="search"
+                placeholder="⌕  Search title, company, or skill…"><button class="filter"
+                onclick="toast('Filters: Remote · Internship · Design')">☷ &nbsp; Filters</button></div>
+        <div class="chips"><button class="chip sel" onclick="choose(this)">Best matches</button><button class="chip"
+                onclick="choose(this)">Remote</button><button class="chip" onclick="choose(this)">Design</button><button
+                class="chip" onclick="choose(this)">Research</button><button class="chip" onclick="choose(this)">Posted
+                this week</button></div>
+        <div class="layout">
+            <div>
+                <div class="resultshead"><b>Recommended internships</b><span>Sorted by match strength</span></div>
+                <article class="job">
+                    <div class="jobtop">
+                        <div class="logo">N</div>
+                        <div class="title">
+                            <h3>Product Design Intern</h3>
+                            <p>Notion &nbsp;·&nbsp; Remote &nbsp;·&nbsp; 12 weeks</p>
+                        </div>
+                        <div class="score">96%<small>MATCH</small></div>
+                    </div>
+                    <p class="description">Help make tools that give people the space to think. Work with product
+                        designers on thoughtful workflows and clear, useful experiences.</p>
+                    <div class="tags"><span class="tag">Figma</span><span class="tag">Prototyping</span><span
+                            class="tag">Product thinking</span><span class="tag">Remote friendly</span></div>
+                    <div class="foot"><span class="reason"><b>Why it fits:</b> Strong overlap with your design portfolio
+                            and prototyping skills.</span>
+                        <div class="actions"><button class="save" onclick="toast('Saved to your list')">♡
+                                Save</button><button class="apply" onclick="toast('Application workspace opened')">View
+                                role →</button></div>
+                    </div>
+                </article>
+                <article class="job">
+                    <div class="jobtop">
+                        <div class="logo" style="background:#f3eef7;color:#735e88">S</div>
+                        <div class="title">
+                            <h3>UX Research Intern</h3>
+                            <p>Spotify &nbsp;·&nbsp; New York, NY &nbsp;·&nbsp; 10 weeks</p>
+                        </div>
+                        <div class="score">91%<small>MATCH</small></div>
+                    </div>
+                    <p class="description">Help teams understand listeners through interviews, usability studies, and
+                        clear research insights that shape product decisions.</p>
+                    <div class="tags"><span class="tag">User research</span><span class="tag">Interviewing</span><span
+                            class="tag">Synthesis</span><span class="tag">Hybrid</span></div>
+                    <div class="foot"><span class="reason"><b>Why it fits:</b> Your research coursework maps well to
+                            this team’s needs.</span>
+                        <div class="actions"><button class="save" onclick="toast('Saved to your list')">♡
+                                Save</button><button class="apply" onclick="toast('Application workspace opened')">View
+                                role →</button></div>
+                    </div>
+                </article>
+                <article class="job">
+                    <div class="jobtop">
+                        <div class="logo" style="background:#edf3f8;color:#527391">F</div>
+                        <div class="title">
+                            <h3>Design Systems Intern</h3>
+                            <p>Figma &nbsp;·&nbsp; Hybrid &nbsp;·&nbsp; 12 weeks</p>
+                        </div>
+                        <div class="score" style="background:#f5f1e9;color:#91743e">84%<small>MATCH</small></div>
+                    </div>
+                    <p class="description">Contribute to accessible components and design patterns used by teams
+                        building collaborative products.</p>
+                    <div class="tags"><span class="tag">Components</span><span class="tag">Accessibility</span><span
+                            class="tag">Figma</span><span class="tag">Hybrid</span></div>
+                    <div class="foot"><span class="reason"><b>Growth fit:</b> A chance to build your design systems
+                            experience.</span>
+                        <div class="actions"><button class="save" onclick="toast('Saved to your list')">♡
+                                Save</button><button class="apply" onclick="toast('Application workspace opened')">View
+                                role →</button></div>
+                    </div>
+                </article>
+            </div>
+            <aside class="panel">
+                <h3>Your match profile</h3>
+                <p>Match scores reflect how your current skills align with each opportunity.</p>
+                <div class="skill">
+                    <div class="skrow"><b>Figma prototyping</b><span>85%</span></div>
+                    <div class="bar"><i style="width:85%"></i></div>
+                </div>
+                <div class="skill">
+                    <div class="skrow"><b>User research</b><span>62%</span></div>
+                    <div class="bar"><i style="width:62%"></i></div>
+                </div>
+                <div class="skill">
+                    <div class="skrow"><b>Design systems</b><span>38%</span></div>
+                    <div class="bar"><i style="width:38%;background:#e1a070"></i></div>
+                </div>
+                <div class="gap"><b>One way to grow</b><br>Try building a small component library to strengthen your fit
+                    for systems roles.</div><a class="next" href="/dashboard">View my skill roadmap →</a>
+            </aside>
+        </div>
+    </main>
+    <div id="toast" class="toast"></div>
+    <script>let timer; function toast(s) { let e = document.getElementById('toast'); e.textContent = s; e.style.opacity = 1; clearTimeout(timer); timer = setTimeout(() => e.style.opacity = 0, 2100) } function choose(b) { document.querySelectorAll('.chip').forEach(x => x.classList.remove('sel')); b.classList.add('sel') } document.getElementById('search').addEventListener('input', e => { let q = e.target.value.toLowerCase(); document.querySelectorAll('.job').forEach(c => c.style.display = c.innerText.toLowerCase().includes(q) ? '' : 'none') })</script>
+</body>
+
+</html>

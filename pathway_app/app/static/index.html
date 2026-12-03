@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f7f8f5">
+    <title>Pathway — Find your way in</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+        :root {
+            --green: #1e684c;
+            --ink: #18271f;
+            --muted: #738078;
+            --paper: #f7f8f5;
+            --line: #e8ece7;
+            --mint: #eaf3ed
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 17px 'DM Sans', sans-serif
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        .wrap {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 28px
+        }
+
+        .nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .brand {
+            font: 800 25px Manrope;
+            letter-spacing: -1px;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .mark {
+            width: 33px;
+            height: 33px;
+            border-radius: 11px;
+            background: var(--green);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 20px
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 30px;
+            color: #647269;
+            font-size: 15px
+        }
+
+        .navlinks a:hover {
+            color: var(--green)
+        }
+
+        .navright {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .login {
+            color: #58675e;
+            font-size: 15px;
+            padding: 10px 12px
+        }
+
+        .btn {
+            background: var(--green);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 17px;
+            font: 700 14px 'DM Sans';
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: 0 5px 14px #1e684c1c;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: #17563e;
+            transform: translateY(-1px)
+        }
+
+        .btn.light {
+            background: #fff;
+            color: var(--green);
+            box-shadow: none
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.04fr .96fr;
+            gap: 55px;
+            align-items: center;
+            padding: 66px 0 78px
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.25px;
+            text-transform: uppercase
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: #71a383;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #e2eee5
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0
+        }
+
+        h1 {
+            font: 800 clamp(48px, 5vw, 65px)/1.08 Manrope;
+            letter-spacing: -3px;
+            margin: 20px 0 18px;
+            max-width: 590px
+        }
+
+        h1 em {
+            font-style: normal;
+            color: var(--green)
+        }
+
+        .lead {
+            font-size: 18px;
+            line-height: 1.75;
+            color: var(--muted);
+            max-width: 500px;
+            margin-bottom: 25px
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 18px
+        }
+
+        .textlink {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--green)
+        }
+
+        .proof {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 32px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .faces {
+            display: flex
+        }
+
+        .face {
+            height: 27px;
+            width: 27px;
+            border: 2px solid var(--paper);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin-right: -7px;
+            background: #e8d8c8;
+            color: #805d45;
+            font-size: 10px;
+            font-weight: bold
+        }
+
+        .face:nth-child(2) {
+            background: #dce8dc;
+            color: #486d51
+        }
+
+        .face:nth-child(3) {
+            background: #e8dff0;
+            color: #725d87
+        }
+
+        .proof b {
+            color: #34483b
+        }
+
+        .visual {
+            min-height: 430px;
+            position: relative;
+            display: grid;
+            place-items: center
+        }
+
+        .orb {
+            position: absolute;
+            width: 370px;
+            height: 370px;
+            border-radius: 50%;
+            background: #e9f1e9;
+            right: 23px;
+            top: 32px
+        }
+
+        .orb:before,
+        .orb:after {
+            content: '';
+            position: absolute;
+            border: 1px solid #d6e4d8;
+            border-radius: 50%;
+            inset: 22px
+        }
+
+        .orb:after {
+            inset: 47px
+        }
+
+        .dash {
+            z-index: 1;
+            position: relative;
+            width: min(100%, 440px);
+            background: #fff;
+            border: 1px solid #e8ece7;
+            border-radius: 19px;
+            padding: 20px;
+            box-shadow: 0 25px 65px #253d2d18;
+            transform: rotate(-1.4deg)
+        }
+
+        .dashhead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px
+        }
+
+        .dashhead b {
+            font: 700 15px Manrope
+        }
+
+        .tiny {
+            color: #849188;
+            font-size: 12px
+        }
+
+        .miniuser {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px
+        }
+
+        .miniavatar {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: #e8d8c8;
+            color: #795642;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            font-size: 13px
+        }
+
+        .miniuser b {
+            font-size: 13px
+        }
+
+        .miniuser small {
+            display: block;
+            color: #8a968e;
+            font-size: 10px;
+            margin-top: 3px
+        }
+
+        .meter {
+            margin-left: auto;
+            text-align: right;
+            color: var(--green);
+            font: 700 20px Manrope
+        }
+
+        .meter small {
+            display: block;
+            color: #87938b;
+            font: 400 9px 'DM Sans'
+        }
+
+        .matchbox {
+            border: 1px solid #edf0ec;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 9px 0
+        }
+
+        .matchtop {
+            display: flex;
+            gap: 9px;
+            align-items: center
+        }
+
+        .co {
+            width: 29px;
+            height: 29px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            background: #eff4ee;
+            color: #52735b;
+            font-size: 12px;
+            font-weight: bold
+        }
+
+        .matchtop b {
+            font-size: 12px
+        }
+
+        .matchtop small {
+            display: block;
+            font-size: 9px;
+            color: #87938b;
+            margin-top: 3px
+        }
+
+        .fit {
+            margin-left: auto;
+            background: var(--mint);
+            color: var(--green);
+            border-radius: 20px;
+            padding: 5px 7px;
+            font-size: 9px;
+            font-weight: bold
+        }
+
+        .matchfoot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 11px;
+            color: #839087;
+            font-size: 9px
+        }
+
+        .matchfoot strong {
+            color: var(--green);
+            font-size: 12px
+        }
+
+        .float {
+            z-index: 2;
+            position: absolute;
+            background: #fff;
+            border: 1px solid #e9ede8;
+            border-radius: 12px;
+            padding: 11px 13px;
+            box-shadow: 0 12px 30px #20342914;
+            font-size: 10px
+        }
+
+        .float b {
+            font-size: 12px
+        }
+
+        .float.one {
+            right: -4px;
+            top: 54px
+        }
+
+        .float.two {
+            left: -10px;
+            bottom: 46px;
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .spark {
+            background: #eff6ef;
+            color: var(--green);
+            border-radius: 8px;
+            width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+            font-size: 16px
+        }
+
+        .section {
+            padding: 49px 0 55px
+        }
+
+        .sectionhead {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 30px
+        }
+
+        .sectionhead h2 {
+            font: 700 36px Manrope;
+            letter-spacing: -1.2px;
+            margin: 12px 0
+        }
+
+        .sectionhead p {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.7
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px
+        }
+
+        .step {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 20px
+        }
+
+        .stepnum {
+            width: 31px;
+            height: 31px;
+            border-radius: 10px;
+            background: var(--mint);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 17px
+        }
+
+        .step h3 {
+            font: 700 16px Manrope;
+            margin-bottom: 8px
+        }
+
+        .step p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 0
+        }
+
+        .modules {
+            background: #fff;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .modgrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px
+        }
+
+        .mod {
+            text-decoration: none;
+            color: inherit;
+            transition: transform .15s, box-shadow .15s
+        }
+
+        .mod:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px #2034290e
+        }
+
+        .mod {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            gap: 11px;
+            align-items: flex-start
+        }
+
+        .modicon {
+            height: 30px;
+            min-width: 30px;
+            border-radius: 9px;
+            background: var(--mint);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            font-size: 16px
+        }
+
+        .mod b {
+            font-size: 13px;
+            line-height: 1.4;
+            display: block
+        }
+
+        .mod small {
+            color: #88938c;
+            font-size: 10px;
+            display: block;
+            margin-top: 4px
+        }
+
+        .bottomcta {
+            margin: 48px 0;
+            background: #1e684c;
+            border-radius: 18px;
+            padding: 31px 35px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .bottomcta h2 {
+            font: 700 25px Manrope;
+            margin: 0 0 7px
+        }
+
+        .bottomcta p {
+            color: #d5e4da;
+            font-size: 14px;
+            margin: 0
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0 26px;
+            color: #87928a;
+            font-size: 12px
+        }
+
+        .footer b {
+            color: var(--green)
+        }
+
+        @media(max-width:800px) {
+            .navlinks {
+                display: none
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 45px 0 55px
+            }
+
+            .visual {
+                min-height: 385px
+            }
+
+            .orb {
+                right: 10%;
+                top: 0
+            }
+
+            .dash {
+                max-width: 430px
+            }
+
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            .modgrid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .bottomcta {
+                gap: 20px
+            }
+        }
+
+        @media(max-width:520px) {
+            .wrap {
+                padding: 0 18px
+            }
+
+            .nav {
+                height: 66px
+            }
+
+            .login {
+                display: none
+            }
+
+            h1 {
+                letter-spacing: -2px
+            }
+
+            .lead {
+                font-size: 16px
+            }
+
+            .visual {
+                min-height: 345px
+            }
+
+            .orb {
+                width: 310px;
+                height: 310px;
+                right: 3%;
+                top: 10px
+            }
+
+            .dash {
+                padding: 15px
+            }
+
+            .float.one {
+                right: -4px;
+                top: 30px
+            }
+
+            .float.two {
+                left: -4px;
+                bottom: 25px
+            }
+
+            .section {
+                padding: 38px 0
+            }
+
+            .sectionhead h2 {
+                font-size: 29px
+            }
+
+            .modgrid {
+                grid-template-columns: 1fr
+            }
+
+            .bottomcta {
+                padding: 24px;
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .footer {
+                gap: 10px;
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="nav"><a class="brand" href="#top"><span class="mark">↗</span>pathway</a>
+            <nav class="navlinks"><a href="#how">How it works</a><a href="#features">What you get</a><a
+                    href="#about">For students</a></nav>
+            <div class="navright"><a class="login" href="/login">Log in</a><a class="btn" href="/signup">Get started
+                    <span>→</span></a></div>
+        </header>
+        <main id="top">
+            <section class="hero">
+                <div>
+                    <div class="eyebrow"><i class="dot"></i> Your career, with a companion</div>
+                    <h1>Make your next move <em>your best one.</em></h1>
+                    <p class="lead">Find internships that fit who you are, build the skills to get there, and walk into
+                        every interview ready.</p>
+                    <div class="actions"><a class="btn" href="/opportunities">Find your fit <span>→</span></a><a
+                            class="textlink" href="#how">See how it works ↓</a></div>
+                    <div class="proof">
+                        <div class="faces"><span class="face">A</span><span class="face">J</span><span
+                                class="face">M</span></div><span><b>A little guidance goes a long way.</b><br>Made for
+                            students finding their start.</span>
+                    </div>
+                </div>
+                <div class="visual">
+                    <div class="orb"></div>
+                    <div class="float one">✦ &nbsp; <b>Your career companion</b><br><span style="color:#87938b">A
+                            clearer next step, every day</span></div>
+                    <div class="dash">
+                        <div class="dashhead"><b>Your best-fit opportunities</b><span class="tiny">This week ↗</span>
+                        </div>
+                        <div class="miniuser">
+                            <div class="miniavatar">AM</div>
+                            <div><b>Alex Morgan</b><small>Product design · Student profile</small></div>
+                            <div class="meter">78%<small>PROFILE READY</small></div>
+                        </div>
+                        <div class="matchbox">
+                            <div class="matchtop">
+                                <div class="co">N</div>
+                                <div><b>Product Design Intern</b><small>Notion · Remote · 12 weeks</small></div><span
+                                    class="fit">GREAT FIT</span>
+                            </div>
+                            <div class="matchfoot"><span>Skills match your experience</span><strong>96% match</strong>
+                            </div>
+                        </div>
+                        <div class="matchbox">
+                            <div class="matchtop">
+                                <div class="co" style="color:#76608b;background:#f3eef7">S</div>
+                                <div><b>UX Research Intern</b><small>Spotify · New York · 10 weeks</small></div><span
+                                    class="fit">GREAT FIT</span>
+                            </div>
+                            <div class="matchfoot"><span>One skill to strengthen</span><strong>91% match</strong></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px"><span
+                                class="tiny">Your next opportunity is closer</span><a href="/dashboard"
+                                style="color:#1e684c;font-size:10px;font-weight:bold">See matches →</a></div>
+                    </div>
+                    <div class="float two"><span class="spark">✳</span><span><b>Your next step</b><br><span
+                                style="color:#87938b">Grow your design systems skills</span></span></div>
+                </div>
+            </section>
+            <section class="section" id="how">
+                <div class="sectionhead">
+                    <div class="eyebrow">A clearer path forward</div>
+                    <h2>From “where do I start?” to “I’m ready.”</h2>
+                    <p>One thoughtful place to organize your search, strengthen your story, and prepare for what comes
+                        next.</p>
+                </div>
+                <div class="steps">
+                    <article class="step">
+                        <div class="stepnum">01</div>
+                        <h3>Build your story</h3>
+                        <p>Add your profile and resume. Pathway brings your experience, skills, and goals together in
+                            one place.</p>
+                    </article>
+                    <article class="step">
+                        <div class="stepnum">02</div>
+                        <h3>Find your fit</h3>
+                        <p>Explore opportunities matched to your strengths, see where you can grow, and tailor your
+                            application.</p>
+                    </article>
+                    <article class="step">
+                        <div class="stepnum">03</div>
+                        <h3>Show up ready</h3>
+                        <p>Practice interview questions, keep applications on track, and get helpful guidance along the
+                            way.</p>
+                    </article>
+                </div>
+            </section>
+            <section class="modules section" id="features">
+                <div class="sectionhead">
+                    <div class="eyebrow">Everything in your corner</div>
+                    <h2>Your internship journey, all connected.</h2>
+                    <p>Thoughtful tools that work together from your first resume upload through interview day.</p>
+                </div>
+                <div class="modgrid"><a class="mod" href="/dashboard#profile"><span class="modicon">▣</span>
+                        <div><b>Student profile & resume</b><small>Keep your career story in one place</small></div>
+                    </a><a class="mod" href="/dashboard#profile"><span class="modicon">✧</span>
+                        <div><b>Resume skills extraction</b><small>Turn experience into clear strengths</small></div>
+                    </a><a class="mod" href="/opportunities"><span class="modicon">⌕</span>
+                        <div><b>Internship discovery</b><small>Search a growing opportunity library</small></div>
+                    </a><a class="mod" href="/opportunities"><span class="modicon">◎</span>
+                        <div><b>Smart match insights</b><small>Understand why a role fits you</small></div>
+                    </a><a class="mod" href="/dashboard#skills"><span class="modicon">↗</span>
+                        <div><b>Skill growth roadmap</b><small>Get practical next steps to improve</small></div>
+                    </a><a class="mod" href="/dashboard#materials"><span class="modicon">✎</span>
+                        <div><b>Application materials</b><small>Tailor your resume and cover letter</small></div>
+                    </a><a class="mod" href="/dashboard#prep"><span class="modicon">✳</span>
+                        <div><b>Interview practice</b><small>Prepare with role-specific questions</small></div>
+                    </a><a class="mod" href="/dashboard#applications"><span class="modicon">▤</span>
+                        <div><b>Application tracker</b><small>Stay on top of every opportunity</small></div>
+                    </a><a class="mod" href="/dashboard#assistant"><span class="modicon">✦</span>
+                        <div><b>Career companion</b><small>Ask for guidance whenever you need</small></div>
+                    </a></div>
+                <div class="bottomcta" id="about">
+                    <div>
+                        <h2>Your next chapter starts somewhere.</h2>
+                        <p>Let’s make it easier to find your way in.</p>
+                    </div><a class="btn light" href="/signup">Get started <span>→</span></a>
+                </div>
+            </section>
+        </main>
+        <footer class="footer"><span><b>↗ pathway</b> &nbsp; A companion for your next step.</span><span>Built for
+                students, one opportunity at a time.</span></footer>
+    </div>
+</body>
+
+</html>

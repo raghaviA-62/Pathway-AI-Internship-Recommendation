@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Welcome to Pathway</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f7f8f5;
+            color: #192820;
+            font: 16px 'DM Sans', sans-serif;
+            min-height: 100vh
+        }
+
+        .shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr
+        }
+
+        .story {
+            background: #1e684c;
+            color: white;
+            padding: 34px 7vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden
+        }
+
+        .story:before,
+        .story:after {
+            content: '';
+            position: absolute;
+            border: 1px solid #ffffff20;
+            border-radius: 50%;
+            width: 460px;
+            height: 460px;
+            right: -190px;
+            top: 18%;
+            box-shadow: 0 0 0 42px #ffffff0c, 0 0 0 86px #ffffff08
+        }
+
+        .story:after {
+            width: 320px;
+            height: 320px;
+            right: -120px;
+            top: 25%;
+            box-shadow: none
+        }
+
+        .brand {
+            z-index: 1;
+            color: white;
+            text-decoration: none;
+            font: 800 25px Manrope;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: #ffffff20;
+            display: grid;
+            place-items: center
+        }
+
+        .storycopy {
+            z-index: 1;
+            max-width: 500px;
+            margin: 60px 0
+        }
+
+        .eyebrow {
+            color: #c6e1ce;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .story h1 {
+            font: 700 clamp(39px, 4vw, 53px)/1.12 Manrope;
+            letter-spacing: -2px;
+            margin: 17px 0
+        }
+
+        .story p {
+            color: #d7e8dd;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 390px
+        }
+
+        .quote {
+            border-top: 1px solid #ffffff28;
+            padding-top: 18px;
+            z-index: 1;
+            color: #dbe9df;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 360px
+        }
+
+        .quote b {
+            display: block;
+            color: #fff;
+            margin-top: 8px
+        }
+
+        .right {
+            display: grid;
+            place-items: center;
+            padding: 30px
+        }
+
+        .formbox {
+            width: min(100%, 410px)
+        }
+
+        .back {
+            display: inline-block;
+            color: #748279;
+            font-size: 13px;
+            text-decoration: none;
+            margin-bottom: 32px
+        }
+
+        .back:hover {
+            color: #1e684c
+        }
+
+        .formbox h2 {
+            font: 700 31px Manrope;
+            letter-spacing: -.7px;
+            margin: 0 0 8px
+        }
+
+        .intro {
+            color: #7c8981;
+            font-size: 14px;
+            margin: 0 0 25px;
+            line-height: 1.6
+        }
+
+        .tabs {
+            display: flex;
+            background: #edf1ed;
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 22px
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            color: #718078;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 8px
+        }
+
+        .tab.active {
+            background: white;
+            color: #1e684c;
+            box-shadow: 0 1px 5px #18271f0e
+        }
+
+        .field {
+            margin-bottom: 15px
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0 0 7px
+        }
+
+        .inputwrap {
+            position: relative
+        }
+
+        .field input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #e0e7df;
+            background: white;
+            border-radius: 9px;
+            padding: 0 12px;
+            font: 14px 'DM Sans';
+            outline: none;
+            color: #21352a
+        }
+
+        .field input:focus {
+            border-color: #7aa98c;
+            box-shadow: 0 0 0 3px #e8f2eb
+        }
+
+        .field input::placeholder {
+            color: #a0aaa3
+        }
+
+        .toggle {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            border: 0;
+            background: none;
+            color: #718078;
+            font-size: 12px;
+            cursor: pointer
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0 18px;
+            font-size: 12px;
+            color: #718078
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .row a,
+        .switch a {
+            color: #1e684c;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        .submit {
+            width: 100%;
+            height: 45px;
+            border: 0;
+            border-radius: 9px;
+            background: #1e684c;
+            color: #fff;
+            font: 700 14px 'DM Sans';
+            cursor: pointer;
+            box-shadow: 0 6px 14px #1e684c20
+        }
+
+        .submit:hover {
+            background: #18583f
+        }
+
+        .or {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #9ba49e;
+            font-size: 10px;
+            margin: 19px 0
+        }
+
+        .or:before,
+        .or:after {
+            content: '';
+            height: 1px;
+            background: #e8ece7;
+            flex: 1
+        }
+
+        .google {
+            height: 42px;
+            width: 100%;
+            border: 1px solid #e2e8e1;
+            background: white;
+            color: #45564b;
+            border-radius: 9px;
+            font: 600 13px 'DM Sans';
+            cursor: pointer
+        }
+
+        .switch {
+            text-align: center;
+            color: #7a877f;
+            font-size: 13px;
+            margin-top: 20px
+        }
+
+        .notice {
+            border: 1px solid #e6ece6;
+            background: #f2f6f1;
+            border-radius: 9px;
+            padding: 10px 12px;
+            margin-top: 21px;
+            color: #78857d;
+            font-size: 10px;
+            line-height: 1.55
+        }
+
+        .notice b {
+            color: #3b6048
+        }
+
+        .error {
+            font-size: 12px;
+            color: #ad5545;
+            margin: 6px 0 0;
+            display: none
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translate(-50%, 12px);
+            background: #1b3327;
+            color: #fff;
+            padding: 12px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            opacity: 0;
+            transition: .2s;
+            pointer-events: none
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        @media(max-width:760px) {
+            .shell {
+                grid-template-columns: 1fr
+            }
+
+            .story {
+                min-height: 230px;
+                padding: 22px 25px
+            }
+
+            .storycopy {
+                margin: 30px 0 18px
+            }
+
+            .story h1 {
+                font-size: 39px;
+                max-width: 400px
+            }
+
+            .story p,
+            .quote {
+                display: none
+            }
+
+            .story:before {
+                right: -250px;
+                top: -100px
+            }
+
+            .story:after {
+                right: -200px;
+                top: -30px
+            }
+
+            .right {
+                padding: 30px 22px 40px
+            }
+
+            .back {
+                margin-bottom: 24px
+            }
+        }
+
+        @media(max-width:400px) {
+            .story {
+                min-height: 190px
+            }
+
+            .story h1 {
+                font-size: 33px
+            }
+
+            .right {
+                padding: 24px 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <section class="story"><a class="brand" href="/"><span class="mark">↗</span>pathway</a>
+            <div class="storycopy">
+                <div class="eyebrow">A thoughtful start to what’s next</div>
+                <h1 id="storyTitle">Your next opportunity starts here.</h1>
+                <p id="storyText">A little clarity can change your whole search. Find internships that fit, build your
+                    confidence, and get ready for what comes next.</p>
+            </div>
+            <div class="quote">“The right next step feels a lot closer when you have a plan.”<b>Pathway · Your career
+                    companion</b></div>
+        </section>
+        <main class="right">
+            <div class="formbox"><a class="back" href="/">← &nbsp; Back to home</a>
+                <h2 id="formTitle">Welcome back</h2>
+                <p class="intro" id="formIntro">Sign in to pick up where your career journey left off.</p>
+                <form id="authForm" novalidate>
+                    <div class="field" id="nameField"><label for="name">Full name</label><input id="name" name="name"
+                            autocomplete="name" placeholder="Name you used to create your account" required></div>
+                    <div class="field" id="universityField" style="display:none"><label
+                            for="university">University</label><input id="university" autocomplete="organization"
+                            placeholder="Your university"></div>
+                    <div class="field" id="majorField" style="display:none"><label for="major">Field of
+                            study</label><input id="major" placeholder="e.g. Computer Science"></div>
+                    <div class="field" id="emailField" style="display:none"><label for="email">Email
+                            address</label><input id="email" name="email" type="email" autocomplete="email"
+                            placeholder="you@university.edu" required></div>
+                    <div class="field"><label for="password">Password</label>
+                        <div class="inputwrap"><input id="password" name="password" type="password"
+                                autocomplete="current-password" placeholder="Enter your password" required><button
+                                class="toggle" type="button" onclick="togglePassword()">Show</button></div>
+                        <div class="error" id="error"></div>
+                    </div>
+                    <div class="field" id="confirmField" style="display:none"><label for="confirm">Confirm
+                            password</label><input id="confirm" type="password" autocomplete="new-password"
+                            placeholder="Enter your password again"></div><button class="submit" id="submit"
+                        type="submit">Continue to career matching &nbsp; →</button>
+                </form>
+                <div class="notice"><b>Your account is stored with a hashed password. Sign in on this device to continue
+                        your career workspace.</div>
+            </div>
+        </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script>const signup = location.pathname === '/signup'; const requestedNext = new URLSearchParams(location.search).get('next'); if (signup) { document.title = 'Get started | Pathway'; document.getElementById('emailField').style.display = 'block'; document.getElementById('email').required = true; document.getElementById('universityField').style.display = 'block'; document.getElementById('majorField').style.display = 'block'; document.getElementById('confirmField').style.display = 'block'; document.getElementById('name').required = true; document.getElementById('confirm').required = true; document.getElementById('password').autocomplete = 'new-password'; document.getElementById('formTitle').textContent = 'Create your account'; document.getElementById('formIntro').textContent = 'Start building a career path that feels like yours.'; document.getElementById('submit').textContent = 'Create my account  →'; document.getElementById('storyTitle').textContent = 'Make room for what’s next.'; document.getElementById('storyText').textContent = 'Create your Pathway profile and bring your internship search, skills, and interview prep together.' } else { document.getElementById('email').required = false; document.getElementById('formIntro').textContent = 'Sign in with your name and password to start career matching.' } function togglePassword() { let p = document.getElementById('password'), b = document.querySelector('.toggle'); p.type = p.type === 'password' ? 'text' : 'password'; b.textContent = p.type === 'password' ? 'Show' : 'Hide' } let timer; function toast(s) { let t = document.getElementById('toast'); t.textContent = s; t.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('show'), 2800) } document.getElementById('authForm').addEventListener('submit', async e => { e.preventDefault(); let err = document.getElementById('error'), pw = document.getElementById('password').value, btn = document.getElementById('submit'); err.style.display = 'none'; if (!e.currentTarget.reportValidity()) return; if (signup && pw.length < 8) { err.textContent = 'Use at least 8 characters for your password.'; err.style.display = 'block'; return } if (signup && pw !== document.getElementById('confirm').value) { err.textContent = 'Those passwords don’t match yet.'; err.style.display = 'block'; return } btn.disabled = true; btn.textContent = 'Please wait…'; let payload = { password: pw }; if (signup) { payload.full_name = document.getElementById('name').value; payload.email = document.getElementById('email').value; payload.university = document.getElementById('university').value; payload.major = document.getElementById('major').value } else { payload.name = document.getElementById('name').value } try { let response = await fetch(signup ? '/api/auth/signup' : '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }), data = await response.json(); if (!response.ok) { let detail = Array.isArray(data.detail) ? data.detail.map(x => x.msg).join('; ') : data.detail; throw new Error(detail || 'Could not sign you in.'); } localStorage.setItem('pathway_token', data.access_token); localStorage.setItem('pathway_student', JSON.stringify(data.student)); let destination = requestedNext && requestedNext.startsWith('/') && !requestedNext.startsWith('//') ? requestedNext : '/dashboard#matches'; location.href = destination } catch (error) { err.textContent = error instanceof TypeError ? 'Pathway could not be reached. Check that the app and PostgreSQL are running.' : error.message; err.style.display = 'block'; btn.disabled = false; btn.textContent = signup ? 'Create my account  →' : 'Continue to career matching  →' } })</script>
+    ;

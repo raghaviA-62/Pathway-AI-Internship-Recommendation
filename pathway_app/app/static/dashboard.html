@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pathway dashboard</title>
+    <link rel="stylesheet" href="/static/app.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar"><a class="brand" href="/"><span class="brandmark">↗</span> pathway</a>
+            <div class="nav-label">YOUR CAREER SPACE</div>
+            <nav id="navigation">
+                <a class="nav-item active" href="#overview" data-view="overview"><span>▦</span> Overview</a>
+                <div class="nav-label module-nav-label">NINE ARCHITECTURE MODULES</div>
+                <a class="nav-item" href="#profile" data-view="profile"><span>▣</span> 01 · Student profile</a>
+                <a class="nav-item" href="#resume" data-view="resume"><span>↑</span> 02 · Resume parsing</a>
+                <a class="nav-item" href="#knowledge" data-view="knowledge"><span>⌕</span> 03 · Internship knowledge</a>
+                <a class="nav-item" href="#matches" data-view="matches"><span>◎</span> 04 · Job matching</a>
+                <a class="nav-item" href="#skills" data-view="skills"><span>◉</span> 05 · Skill roadmap</a>
+                <a class="nav-item" href="#materials" data-view="materials"><span>✎</span> 06 · Tailor materials</a>
+                <a class="nav-item" href="#prep" data-view="prep"><span>✳</span> 07 · Interview prep</a>
+                <a class="nav-item" href="#applications" data-view="applications"><span>▤</span> 08 · Applications</a>
+                <a class="nav-item" href="#assistant" data-view="assistant"><span>✦</span> 09 · Career assistant</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="side-note"><b>Your next step, made clearer.</b>
+                    <p>Small, thoughtful progress adds up.</p><a href="/opportunities">Explore opportunities →</a>
+                </div>
+                <div class="student-mini">
+                    <div class="avatar" id="userAvatar">AM</div>
+                    <div><b id="sidebarName">Student</b><small id="sidebarMajor">Your profile</small></div>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <div><span class="crumb"><a href="/">Home</a> / <b id="crumbTitle">Overview</b></span></div>
+                <div class="top-actions"><span class="today" id="todayLabel"></span><button class="avatar tiny-avatar"
+                        id="topAvatar">AM</button><button class="signout" id="signout">Sign out</button></div>
+            </header>
+            <div id="notice" class="notice" hidden></div>
+            <section class="view active" id="overview">
+                <div class="welcome">
+                    <div>
+                        <div class="eyebrow">YOUR CAREER SNAPSHOT</div>
+                        <h1>Start your career matching, <span id="welcomeName">there</span>.</h1>
+                        <p>Your internship journey, organized around what matters to you.</p>
+                    </div><a class="btn" href="#matches">Explore matches <span>→</span></a>
+                </div>
+                <div class="hero-card">
+                    <div>
+                        <div class="eyebrow light">YOUR PATHWAY CHECK-IN</div>
+                        <h2 id="heroTitle">Let’s find your next opportunity.</h2>
+                        <p id="heroText">Add your resume and goals to get recommendations tailored to you.</p>
+                    </div><a class="btn white" href="#profile">Complete my profile →</a>
+                </div>
+                <div class="stat-grid">
+                    <article class="stat-card"><small>Strong matches</small><b id="statMatches">—</b><span>based on your
+                            skills</span></article>
+                    <article class="stat-card"><small>Applications</small><b id="statApps">—</b><span>in your
+                            tracker</span></article>
+                    <article class="stat-card"><small>Profile strength</small><b id="statProfile">—</b><span>add details
+                            to improve fit</span></article>
+                </div>
+                <div class="content-grid">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>Recommended for you</h2>
+                                <p>Opportunities ranked against your current profile</p>
+                            </div><a class="subtle-link" href="#matches">See all →</a>
+                        </div>
+                        <div id="overviewMatches" class="job-list"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>Your next steps</h2>
+                                <p>Build momentum with one small action</p>
+                            </div>
+                        </div><a class="next-step" href="#resume"><span class="step-icon">↑</span><span><b>Add your
+                                    resume</b><small>Unlock skill based matches</small></span><i>→</i></a><a
+                            class="next-step" href="#skills"><span class="step-icon">◎</span><span><b>Grow one in-demand
+                                    skill</b><small>See your personalized roadmap</small></span><i>→</i></a><a
+                            class="next-step" href="#prep"><span class="step-icon">✳</span><span><b>Practice an
+                                    interview</b><small>Prepare for a role you like</small></span><i>→</i></a>
+                    </div>
+                </div>
+            </section>
+            <section class="view" id="profile">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 01 · STUDENT PROFILE</div>
+                    <h1>Your story, in one place.</h1>
+                    <p>Manage the student details and career goals used throughout your Pathway workspace.</p>
+                </div>
+                <div class="content-grid profile-grid">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>Student profile</h2>
+                                <p>Your details shape internship matches.</p>
+                            </div>
+                        </div>
+                        <form id="profileForm" class="form-grid"><label>Full name<input name="full_name"
+                                    required></label><label>Email<input id="profileEmail"
+                                    disabled></label><label>University<input name="university"
+                                    placeholder="Your university"></label><label>Field of study<input name="major"
+                                    placeholder="e.g. Computer Science"></label><label>Graduation year<input
+                                    name="graduation_year" placeholder="e.g. 2027"></label><label>Preferred
+                                location<input name="location" placeholder="Remote, New York…"></label><label
+                                class="wide">Career interests<input name="interests"
+                                    placeholder="AI, backend systems, cybersecurity"></label><label
+                                class="wide">Target IT / CS roles<input name="target_roles"
+                                    placeholder="AI/ML Intern, Software Engineer, Data Engineer"></label><label
+                                class="wide">Skills (comma separated)<input name="skills"
+                                    placeholder="Python, Figma, user research"></label><label>Work preference<select
+                                    name="work_mode">
+                                    <option value="">Any</option>
+                                    <option>Remote</option>
+                                    <option>Hybrid</option>
+                                    <option>On-site</option>
+                                </select></label>
+                            <div class="form-action"><button class="btn" type="submit">Save profile →</button><span
+                                    id="profileStatus" class="small-status"></span></div>
+                        </form>
+                    </div>
+                    <aside class="panel profile-resume-panel">
+                        <div class="eyebrow">RESUME AUTO-FILL</div>
+                        <h2>Complete your profile faster.</h2>
+                        <p>Upload a resume and Pathway will extract skills and available education or contact details into this form.</p>
+                        <form id="profileResumeForm" class="upload-box compact-upload">
+                            <div class="upload-icon">↑</div>
+                            <b>Upload your resume</b>
+                            <span>PDF, DOCX, ODT, or TXT · up to 10 MB</span>
+                            <input id="profileResumeFile" type="file" accept=".pdf,.docx,.odt,.txt" required>
+                            <label class="parser-choice">Parsing approach
+                                <select id="resumeParser">
+                                    <option value="regex" selected>Regex and rules · local</option>
+                                    <option value="hybrid">Hybrid · regex + LLM</option>
+                                    <option value="llm">LLM · requires API key</option>
+                                </select>
+                            </label>
+                            <small class="privacy-note">Regex keeps resume text local. LLM or Hybrid sends it to your configured LLM provider.</small>
+                            <button class="btn" type="submit">Upload & fill profile →</button>
+                        </form>
+                        <div id="profileResumeStatus" class="small-status" aria-live="polite"></div>
+                        <section class="ats-panel" id="atsReport" aria-live="polite"><b>ATS-style resume check</b><p>Upload your resume to see a readiness score and specific improvement tips.</p></section>
+                        <p class="muted tiny">Extracted details are filled and saved automatically. Review or edit them anytime.</p>
+                    </aside>
+                </div>
+            </section>
+            <section class="view" id="resume">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 02 · RESUME PARSING & SKILL EXTRACTION</div>
+                    <h1>Turn your resume into a skill profile.</h1>
+                    <p>Upload a PDF, DOCX, or ODT file from the profile page. Choose regex, LLM, or hybrid parsing and review the resulting structured JSON here.</p>
+                </div>
+                <div class="content-grid">
+                    <div class="panel resume-parse-panel">
+                        <div class="eyebrow">HOW RESUME PARSING WORKS</div>
+                        <h2>Upload from Student profile</h2>
+                        <p>Pathway reads PDF, DOCX, ODT, and TXT resumes with three parser approaches. It fills profile fields when details are available and keeps existing values for missing information.</p>
+                        <a class="btn" href="#profile">Go to profile upload →</a>
+                        <div id="resumePageStatus" class="small-status" aria-live="polite"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="eyebrow">EXTRACTED FROM YOUR RESUMES</div><h2>Your recognized skills</h2>
+                        <p class="muted">These skills help rank internships and personalize your growth roadmap.</p>
+                        <div id="resumePageSkills" class="chips"></div>
+                        <div class="subhead">Resume history</div><div id="resumeHistory" class="resume-history"></div>
+                        <div class="resume-json-head"><div class="subhead">Structured JSON</div><button id="downloadResumeJson" class="outline-btn" type="button" disabled>Download JSON</button></div>
+                        <pre id="resumeJson" class="resume-json">Upload a resume to view extracted candidate information.</pre>
+                    </div>
+                </div>
+            </section>
+            <section class="view" id="knowledge">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 03 · INTERNSHIP KNOWLEDGE & RAG INDEX</div>
+                    <h1>Explore the internship knowledge base.</h1>
+                    <p>Search indexed role descriptions and requirements using PostgreSQL full-text retrieval.</p>
+                </div>
+                <div class="panel">
+                    <form id="knowledgeSearchForm" class="filterbar">
+                        <input id="knowledgeQuery" minlength="2" placeholder="Search skills, role titles, or companies…" required>
+                        <button class="btn" type="submit">Search knowledge →</button>
+                    </form>
+                    <p id="knowledgeStatus" class="small-status" aria-live="polite">Search the indexed internship knowledge base.</p>
+                    <div id="knowledgeResults" class="knowledge-results"></div>
+                </div>
+                <div class="panel knowledge-library">
+                    <div class="panel-head"><div><h2>Indexed internship library</h2><p>Seeded opportunities available to matching and assistant modules.</p></div></div>
+                    <div id="knowledgeLibrary" class="knowledge-library-list"></div>
+                </div>
+            </section>
+            <section class="view" id="matches">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 04 · JOB-RESUME MATCHING & SCORING</div>
+                    <h1>Find your kind of opportunity.</h1>
+                    <p>Explore roles ranked by how well they fit your experience and goals.</p>
+                </div>
+                <div class="filterbar"><input id="jobSearch" placeholder="⌕ Search title, company, or skill…"><select
+                        id="modeFilter">
+                        <option value="">All work modes</option>
+                        <option>Remote</option>
+                        <option>Hybrid</option>
+                        <option>On-site</option>
+                    </select><button class="btn" id="refreshMatches">Refresh matches ↻</button></div>
+                <div class="match-summary" id="matchSummary"></div>
+                <div class="content-grid listing-grid">
+                    <div id="matchList" class="job-list"></div>
+                    <aside class="panel compact-panel">
+                        <div class="eyebrow">WHY THESE ROLES?</div>
+                        <h2>Fit you can understand.</h2>
+                        <p>Every score reflects your extracted skills and profile interests. Open a role to see matched
+                            strengths and suggested growth areas.</p><a class="subtle-link" href="#skills">Explore skill
+                            roadmap →</a>
+                    </aside>
+                </div>
+            </section>
+            <section class="view" id="skills">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 05 · SKILL GAP ANALYSIS</div>
+                    <h1>Build toward your next role.</h1>
+                    <p>See which skills appear across your best opportunities and choose a practical next step.</p>
+                </div>
+                <div class="content-grid">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>In-demand skills to grow</h2>
+                                <p id="gapBasis">Using your resume and profile skills to find relevant internship gaps.
+                                </p>
+                            </div><span id="roadmapStatus" class="small-status" aria-live="polite"></span><button
+                                class="btn small-btn" id="reloadGaps">Update roadmap</button>
+                        </div>
+                        <div id="gapList"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="eyebrow">YOUR CURRENT STRENGTHS</div>
+                        <h2>Skills from your profile</h2>
+                        <p class="muted">Your skills are extracted from your uploaded resume and profile.</p>
+                        <div id="roadmapSkills" class="chips"></div><a class="subtle-link" href="#profile">Update
+                            profile skills →</a>
+                    </div>
+                </div>
+            </section>
+            <section class="view" id="materials">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 06 · APPLICATION MATERIALS</div>
+                    <h1>Make each application feel like yours.</h1>
+                    <p>Create a tailored first draft for a specific opportunity, then review and personalize it.</p>
+                </div>
+                <div class="panel material-panel">
+                    <div class="form-grid"><label>Choose an opportunity<select
+                                id="materialJob"></select></label><label>Draft type<select id="materialKind">
+                                <option value="cover_letter">Cover letter</option>
+                                <option value="resume_summary">Resume summary</option>
+                            </select></label>
+                        <div class="form-action wide"><button class="btn" id="generateMaterial">Generate a draft
+                                →</button><span id="materialStatus" class="small-status"></span></div>
+                    </div>
+                    <div id="materialResult" class="generated" hidden>
+                        <div class="panel-head">
+                            <h2>Your tailored draft</h2><button class="btn small-btn" id="copyMaterial">Copy
+                                text</button>
+                        </div><textarea id="materialText" rows="14"></textarea>
+                        <p class="muted">Review the draft for accuracy and add your own specific examples before using
+                            it.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="view" id="prep">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 07 · INTERVIEW PREPARATION</div>
+                    <h1>Walk in with a little more confidence.</h1>
+                    <p>Practice role-specific questions and use the prompts to shape your own answers.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Choose a role to practice</h2>
+                            <p>We’ll prepare a focused question set for that opportunity.</p>
+                        </div>
+                    </div>
+                    <div class="filterbar"><select id="prepJob"></select><button class="btn" id="loadQuestions">Build my
+                            practice set →</button></div>
+                    <div id="questionList" class="question-list">
+                        <div class="empty">Choose an internship to get started.</div>
+                    </div>
+                </div>
+            </section>
+            <section class="view" id="applications">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 08 · APPLICATION TRACKER</div>
+                    <h1>Keep every opportunity moving.</h1>
+                    <p>Save roles, update your progress, and keep your follow-ups in view.</p>
+                </div>
+                <div class="stat-grid compact-stats">
+                    <article class="stat-card"><small>Saved</small><b id="appSaved">0</b></article>
+                    <article class="stat-card"><small>Applied</small><b id="appApplied">0</b></article>
+                    <article class="stat-card"><small>Interviews</small><b id="appInterview">0</b></article>
+                    <article class="stat-card"><small>Offers</small><b id="appOffer">0</b></article>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Your applications</h2>
+                            <p>Update each role as your search progresses.</p>
+                        </div><a class="subtle-link" href="#matches">Find another role →</a>
+                    </div>
+                    <div id="applicationList" class="application-list"></div>
+                </div>
+            </section>
+            <section class="view" id="assistant">
+                <div class="page-heading">
+                    <div class="eyebrow">MODULE 09 · CAREER COMPANION</div>
+                    <h1>A thoughtful next step, whenever you need it.</h1>
+                    <p>Ask about matches, skill growth, interview prep, or organizing your internship search.</p>
+                </div>
+                <div class="panel chat-panel">
+                    <div class="assistant-setup">
+                        <form id="assistantDocumentForm" class="assistant-document-form">
+                            <label>Ask about a document
+                                <input id="assistantDocumentFile" type="file" accept=".pdf,.docx">
+                            </label>
+                            <button class="outline-btn" type="submit">Upload PDF/DOCX</button>
+                            <span id="assistantDocumentStatus" class="small-status" aria-live="polite"></span>
+                        </form>
+                        <label class="assistant-select">Document context
+                            <select id="assistantDocumentSelect"><option value="">No document selected</option></select>
+                        </label>
+                        <label class="assistant-select">Internship for interview prep
+                            <select id="assistantRole"><option value="">Let the assistant recommend a role</option></select>
+                        </label>
+                    </div>
+                    <label class="ai-consent"><input type="checkbox" id="aiContextConsent">
+                        Use the configured AI service for this reply. This sends your message, relevant resume skills/education/experience/projects, and selected document text to that provider.
+                    </label>
+                    <div id="assistantAiStatus" class="small-status" aria-live="polite"></div>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <form id="chatForm" class="chat-form"><input id="chatInput"
+                            placeholder="Ask which roles fit, what to prepare, or a question about your document…" required><button class="btn"
+                            type="submit">Send ↑</button></form>
+                    <div class="quick-prompts">
+                        <button data-prompt="Which role can I apply for based on my resume?">Recommend roles</button>
+                        <button data-prompt="What are my strongest technical skills?">Strongest skills</button>
+                        <button data-prompt="Prepare me for an interview for this role">Prepare for selected role</button>
+                        <button data-prompt="Generate questions and answers from my selected document">Document Q&A</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="/static/app.js" defer></script>
+</body>
+
+</html>
