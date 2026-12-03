@@ -107,14 +107,16 @@ AI consent is required before sending career-relevant resume information or sele
 - API credentials are configured through environment variables.
 
 ## Application Screenshots
+## Application Screenshots
 
-Add your actual application screenshots here.
+### Home Page
+![Home Page](screenshots/Home%20page.png)
 
-![Application Home Page](screenshots/homepage.png)
+### Student Dashboard
+![Student Dashboard](screenshots/Student%20Dashboard.png)
 
-![Student Dashboard](screenshots/dashboard.png)
-
-![Internship Matching](screenshots/job-matching.png)
+### Internship Matching
+![Internship Matching](screenshots/Internship%20Matching.png)
 
 ## Installation and Setup
 
